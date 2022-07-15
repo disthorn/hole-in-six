@@ -1,0 +1,96 @@
+﻿
+.dockHeader 
+{
+    background-color: #282828;
+}
+
+.AppToolbar
+{
+    background-color: #1D2021;
+}
+
+.AppCommandLeft
+{
+    background-color: #FE8019;
+}
+
+.AppCommandMid
+{
+    background-color: #3C3836;
+}
+
+.AppCommandRight
+{
+    background-color: #282828;
+}
+
+.AppToolbarButtonLeft
+{
+    background-color: #3C3836;
+}
+
+.AppToolbarButtonRight
+{
+    background-color: #3C3836;
+}
+
+.DropDown
+{
+    background-color: #3C3836;
+}
+
+.dockHeader
+{
+    background-color: #282828;
+}
+
+.dockarea
+{
+    background-color: #282828;
+}
+
+.TabWindowBackground
+{
+    background-color: #282828;
+}
+
+.Toolbar
+{
+    background-color: #1D2021;
+}
+
+.SceneTopBarBg
+{
+    background-color: #282828;
+}
+
+.ScrollViewAlt
+{
+    background-color: #282828;
+}
+
+.FoldoutHeader
+{
+    background-color: #282828;
+}
+
+.Foldout
+{
+    background-color: #282828;
+}
+
+.Popup
+{
+    background-color: #282828;
+}
+
+.PropertyField
+{
+    background-color: #282828;
+}
+
+.EnumPopup
+{
+    background-color: #282828;
+}
+
