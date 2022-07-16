@@ -6,16 +6,24 @@ namespace Poxynam.Player
     public class PlayerController : MonoBehaviour
     {
         private PlayerInputHandler _input;
-        private Rigidbody2D _rb;
-        private SpriteRenderer _sprite;
-
-        private int _currentSide = 1;
-
-        private Vector2 _currentPos;
-        private Vector2 _lastPos;
+        private Rigidbody _rb;
 
         [SerializeField]
-        private Sprite[] sprites;
+        private Transform[] _raycastPositions;
+        [SerializeField]
+        private Transform _floorRaycast;
+
+        [SerializeField]
+        private LayerMask _detector;
+
+        private GameObject _model;
+
+        [SerializeField]
+        private int _currentSide = 1;
+
+        public int CurrentSide { get; private set; }
+
+        private bool _grounded;
 
         private void Awake()
         {
@@ -26,19 +34,21 @@ namespace Poxynam.Player
 
             if (_rb == null)
             {
-                _rb = GetComponent<Rigidbody2D>();
+                _rb = GetComponent<Rigidbody>();
             }
 
-            if (_sprite == null)
+            if (_model == null)
             {
-                _sprite = GetComponent<SpriteRenderer>();
+                _model = GameObject.FindGameObjectWithTag("Model");
             }
         }
 
         private void Update()
         {
             TrackCurrentSide();
-            SwitchSprite(_currentSide);
+            HandleCollisions();
+
+            CurrentSide = _currentSide;
         }
 
         private void FixedUpdate()
@@ -48,64 +58,86 @@ namespace Poxynam.Player
 
         private void Movement()
         {
-            if (_input.RightInput)
+            transform.position = new Vector3(Mathf.RoundToInt(transform.position.x), transform.position.y, Mathf.RoundToInt(transform.position.z));
+
+            if (_grounded)
             {
-                transform.Translate(new Vector2(0.5f, 0.25f), Space.World);
-                _input.ResetInputs();
-                _currentPos = transform.position;
+                _rb.velocity = new Vector3(_rb.velocity.x, 0, _rb.velocity.z);
+
+                if (_input.RightInput)
+                {
+                    _rb.velocity = new Vector3(100, 0, 0);
+                    _model.transform.Rotate(new Vector3(0, 0, -90), Space.World);
+                    _input.ResetInputs();
+                }
+                else if (_input.LeftInput)
+                {
+                    _rb.velocity = new Vector3(-100, 0, 0);
+                    _model.transform.Rotate(new Vector3(0, 0, 90), Space.World);
+                    _input.ResetInputs();
+                }
+                else if (_input.DownInput)
+                {
+                    _rb.velocity = new Vector3(0, 0, -100);
+                    _model.transform.Rotate(new Vector3(-90, 0, 0), Space.World);
+                    _input.ResetInputs();
+                }
+                else if (_input.UpInput)
+                {
+                    _rb.velocity = new Vector3(0, 0, 100);
+                    _model.transform.Rotate(new Vector3(90, 0, 0), Space.World);
+                    _input.ResetInputs();
+                }
+                else
+                {
+                    _rb.velocity = Vector3.zero;
+                }
             }
-            else if (_input.LeftInput)
+            else
             {
-                transform.Translate(new Vector2(-0.5f, -0.25f), Space.World);
-                _input.ResetInputs();
-                _currentPos = transform.position;
+                _rb.velocity = new Vector3(0, -30, 0);
             }
-            else if (_input.DownInput)
-            {
-                transform.Translate(new Vector2(0.5f, -0.25f), Space.World);
-                _input.ResetInputs();
-                _currentPos = transform.position;
-            }
-            else if (_input.UpInput)
-            {
-                transform.Translate(new Vector2(-0.5f, 0.25f), Space.World);
-                _input.ResetInputs();
-                _currentPos = transform.position;
-            }
+
         }
 
         private void TrackCurrentSide()
         {
-            if (_lastPos != _currentPos)
-            {
-                _lastPos = _currentPos;
-                _currentSide += 1;
-            }
+            RaycastHit hit1;
+
+            if (Physics.Raycast(_raycastPositions[0].position, -_model.transform.right, out hit1, Mathf.Infinity, _detector))
+                _currentSide = 1;
+
+            RaycastHit hit2;
+
+            if (Physics.Raycast(_raycastPositions[1].position, _model.transform.forward, out hit2, Mathf.Infinity, _detector))
+                _currentSide = 2;
+
+            RaycastHit hit3;
+
+            if (Physics.Raycast(_raycastPositions[2].position, _model.transform.up, out hit3, Mathf.Infinity, _detector))
+                _currentSide = 3;
+
+            RaycastHit hit4;
+
+            if (Physics.Raycast(_raycastPositions[3].position, -_model.transform.up, out hit4, Mathf.Infinity, _detector))
+                _currentSide = 4;
+
+            RaycastHit hit5;
+
+            if (Physics.Raycast(_raycastPositions[4].position, -_model.transform.forward, out hit5, Mathf.Infinity, _detector))
+                _currentSide = 5;
+
+            RaycastHit hit6;
+
+            if (Physics.Raycast(_raycastPositions[5].position, _model.transform.right, out hit6, Mathf.Infinity, _detector))
+                _currentSide = 6;
         }
 
-        private void SwitchSprite(int side)
+        private void HandleCollisions()
         {
-            switch (side)
-            {
-                case 1:
-                    _sprite.sprite = sprites[0];
-                    break;
-                case 2:
-                    _sprite.sprite = sprites[1];
-                    break;
-                case 3:
-                    _sprite.sprite = sprites[2];
-                    break;
-                case 4:
-                    _sprite.sprite = sprites[3];
-                    break;
-                case 5:
-                    _sprite.sprite = sprites[4];
-                    break;
-                case 6:
-                    _sprite.sprite = sprites[5];
-                    break;
-            }
+            RaycastHit hit;
+
+            _grounded = Physics.Raycast(_floorRaycast.position, Vector3.down, out hit, 0.05f) ? true : false;
         }
     }
 }
