@@ -15,6 +15,8 @@ namespace Poxynam.Player
 
         [SerializeField]
         private LayerMask _detector;
+        [SerializeField]
+        private LayerMask _collisionMask;
 
         private GameObject _model;
 
@@ -49,6 +51,7 @@ namespace Poxynam.Player
             HandleCollisions();
 
             CurrentSide = _currentSide;
+            Debug.Log(_grounded);
         }
 
         private void FixedUpdate()
@@ -96,6 +99,7 @@ namespace Poxynam.Player
             else
             {
                 _rb.velocity = new Vector3(0, -30, 0);
+                Debug.Log(_rb.velocity);
             }
 
         }
@@ -137,7 +141,20 @@ namespace Poxynam.Player
         {
             RaycastHit hit;
 
-            _grounded = Physics.Raycast(_floorRaycast.position, Vector3.down, out hit, 0.05f) ? true : false;
+            if (Physics.Raycast(_floorRaycast.position, Vector3.down, out hit, 0.5f, _collisionMask))
+            {
+                _grounded = true;
+            }
+            else
+            {
+                _grounded = false;
+            }
+        }
+
+        private void OnDrawGizmos()
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawRay(_floorRaycast.position, Vector3.down * 0.5f);
         }
     }
 }
