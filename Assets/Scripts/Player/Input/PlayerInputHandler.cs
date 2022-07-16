@@ -7,46 +7,57 @@ namespace Poxynam.Player.Input
     {
         private PlayerInput _input;
 
-        private Vector2 _moveInput;
-
-        public int InputX { get; private set; }
-        public int InputY { get; private set; }
-
-        public bool JumpInput { get; private set; }
-        public bool JumpInputStop { get; private set; }
+        public bool RightInput { get; private set; }
+        public bool LeftInput { get; private set; }
+        public bool UpInput { get; private set; }
+        public bool DownInput { get; private set; }
 
         private void Awake()
         {
-            _input = GetComponent<PlayerInput>();
+            if (_input == null)
+            {
+                _input = GetComponent<PlayerInput>();
+            }
         }
 
-        private void Update()
-        {
-            Debug.Log(JumpInput);
-        }
-
-        public void OnMoveInput(InputAction.CallbackContext context)
-        {
-            _moveInput = context.ReadValue<Vector2>();
-
-            InputX = Mathf.RoundToInt(_moveInput.x);
-            InputY = Mathf.RoundToInt(_moveInput.y);
-        }
-
-        public void OnJumpInput(InputAction.CallbackContext context)
+        public void OnRightInput(InputAction.CallbackContext context)
         {
             if (context.started)
             {
-                JumpInput = true;
-                JumpInputStop = false;
-            }
-
-            if (context.canceled)
-            {
-                JumpInputStop = true;
+                RightInput = true;
             }
         }
 
-        public void UseJumpInput() => JumpInput = false;
+        public void OnLeftInput(InputAction.CallbackContext context)
+        {
+            if (context.started)
+            {
+                LeftInput = true;
+            }
+        }
+
+        public void OnUpInput(InputAction.CallbackContext context)
+        {
+            if (context.started)
+            {
+                UpInput = true;
+            }
+        }
+
+        public void OnDownInput(InputAction.CallbackContext context)
+        {
+            if (context.started)
+            {
+                DownInput = true;
+            }
+        }
+
+        public void ResetInputs()
+        {
+            DownInput = false;
+            LeftInput = false;
+            UpInput = false;
+            RightInput = false;
+        }
     }
 }

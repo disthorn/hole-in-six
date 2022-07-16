@@ -8,4 +8,7 @@ EditorBuildSettings:
   - enabled: 0
     path: 
     guid: 00000000000000000000000000000000
+  - enabled: 1
+    path: Assets/Level/Scenes/TestLevel.unity
+    guid: 4dbb081533b4cd645ba0c3b33808e1b3
   m_configObjects: {}
