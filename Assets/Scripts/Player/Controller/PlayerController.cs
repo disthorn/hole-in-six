@@ -144,6 +144,14 @@ namespace Poxynam.Player
             if (Physics.Raycast(_floorRaycast.position, Vector3.down, out hit, 0.5f, _collisionMask))
             {
                 _grounded = true;
+
+                if (!_input.UpInput && !_input.DownInput && !_input.LeftInput && !_input.RightInput)
+                {
+                    if (hit.collider.CompareTag("Platform"))
+                    {
+                        transform.position = new Vector3(hit.transform.position.x, hit.transform.position.y + 2, hit.transform.position.z);
+                    }
+                }
             }
             else
             {
