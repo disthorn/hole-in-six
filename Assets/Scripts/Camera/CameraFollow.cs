@@ -8,10 +8,5 @@ namespace Poxynam
     {
         [SerializeField]
         private Transform _player;
-
-        private void LateUpdate()
-        {
-
-        }
     }
 }

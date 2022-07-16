@@ -5,10 +5,13 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 0
-    path: 
-    guid: 00000000000000000000000000000000
   - enabled: 1
-    path: Assets/Level/Scenes/TestLevel.unity
-    guid: 4dbb081533b4cd645ba0c3b33808e1b3
+    path: Assets/Level/Scenes/Level3.unity
+    guid: b4cd6fd778b60e54e82cc86a0ab9ffc9
+  - enabled: 1
+    path: Assets/Level/Scenes/Level1.unity
+    guid: 058fccf639b0a4c4eaf87f7e7620ef86
+  - enabled: 1
+    path: Assets/Level/Scenes/Level2.unity
+    guid: 1fbaa9f3fab3975498d8ace9fd6b074a
   m_configObjects: {}

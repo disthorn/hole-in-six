@@ -20,6 +20,8 @@ namespace Poxynam.Player
 
         private GameObject _model;
 
+        public bool finishedLevel;
+
         [SerializeField]
         private int _currentSide = 1;
 
@@ -51,7 +53,6 @@ namespace Poxynam.Player
             HandleCollisions();
 
             CurrentSide = _currentSide;
-            Debug.Log(_grounded);
         }
 
         private void FixedUpdate()
@@ -72,34 +73,33 @@ namespace Poxynam.Player
                     _rb.velocity = new Vector3(100, 0, 0);
                     _model.transform.Rotate(new Vector3(0, 0, -90), Space.World);
                     _input.ResetInputs();
+                    Invoke("ResetVelocity", 0.01f);
                 }
                 else if (_input.LeftInput)
                 {
                     _rb.velocity = new Vector3(-100, 0, 0);
                     _model.transform.Rotate(new Vector3(0, 0, 90), Space.World);
                     _input.ResetInputs();
+                    Invoke("ResetVelocity", 0.01f);
                 }
                 else if (_input.DownInput)
                 {
                     _rb.velocity = new Vector3(0, 0, -100);
                     _model.transform.Rotate(new Vector3(-90, 0, 0), Space.World);
                     _input.ResetInputs();
+                    Invoke("ResetVelocity", 0.01f);
                 }
                 else if (_input.UpInput)
                 {
                     _rb.velocity = new Vector3(0, 0, 100);
                     _model.transform.Rotate(new Vector3(90, 0, 0), Space.World);
                     _input.ResetInputs();
-                }
-                else
-                {
-                    _rb.velocity = Vector3.zero;
+                    Invoke("ResetVelocity", 0.01f);
                 }
             }
             else
             {
                 _rb.velocity = new Vector3(0, -30, 0);
-                Debug.Log(_rb.velocity);
             }
 
         }
@@ -155,6 +155,11 @@ namespace Poxynam.Player
         {
             Gizmos.color = Color.red;
             Gizmos.DrawRay(_floorRaycast.position, Vector3.down * 0.5f);
+        }
+
+        private void ResetVelocity()
+        {
+            _rb.velocity = Vector3.zero;
         }
     }
 }
