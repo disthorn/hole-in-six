@@ -22,6 +22,8 @@ namespace Poxynam.Player
 
         public bool finishedLevel;
 
+        public bool moved;
+
         [SerializeField]
         private int _currentSide = 1;
 
@@ -74,6 +76,8 @@ namespace Poxynam.Player
                     _model.transform.Rotate(new Vector3(0, 0, -90), Space.World);
                     _input.ResetInputs();
                     Invoke("ResetVelocity", 0.01f);
+                    Invoke("RoundPosition", 0.05f);
+                    moved = true;
                 }
                 else if (_input.LeftInput)
                 {
@@ -81,6 +85,8 @@ namespace Poxynam.Player
                     _model.transform.Rotate(new Vector3(0, 0, 90), Space.World);
                     _input.ResetInputs();
                     Invoke("ResetVelocity", 0.01f);
+                    Invoke("RoundPosition", 0.05f);
+                    moved = true;
                 }
                 else if (_input.DownInput)
                 {
@@ -88,6 +94,8 @@ namespace Poxynam.Player
                     _model.transform.Rotate(new Vector3(-90, 0, 0), Space.World);
                     _input.ResetInputs();
                     Invoke("ResetVelocity", 0.01f);
+                    Invoke("RoundPosition", 0.05f);
+                    moved = true;
                 }
                 else if (_input.UpInput)
                 {
@@ -95,6 +103,8 @@ namespace Poxynam.Player
                     _model.transform.Rotate(new Vector3(90, 0, 0), Space.World);
                     _input.ResetInputs();
                     Invoke("ResetVelocity", 0.01f);
+                    Invoke("RoundPosition", 0.05f);
+                    moved = true;
                 }
             }
             else
@@ -145,9 +155,13 @@ namespace Poxynam.Player
             {
                 _grounded = true;
 
-                if (!_input.UpInput && !_input.DownInput && !_input.LeftInput && !_input.RightInput)
+                if (hit.collider.CompareTag("Platform"))
                 {
-                    if (hit.collider.CompareTag("Platform"))
+                    if (moved)
+                    {
+                        transform.position = transform.position;
+                    }
+                    else
                     {
                         transform.position = new Vector3(hit.transform.position.x, hit.transform.position.y + 2, hit.transform.position.z);
                     }
@@ -168,6 +182,27 @@ namespace Poxynam.Player
         private void ResetVelocity()
         {
             _rb.velocity = Vector3.zero;
+            moved = false;
+        }
+
+        private void RoundPosition()
+        {
+            if (transform.position.x % 2 == 1)
+            {
+                transform.position = new Vector3(Mathf.RoundToInt(Mathf.Ceil((float)transform.position.x / 2) * 2), transform.position.y, transform.position.z);
+            }
+            if (transform.position.x % 2 == -1)
+            {
+                transform.position = new Vector3(Mathf.RoundToInt(Mathf.Floor((float)transform.position.x / 2) * 2), transform.position.y, transform.position.z);
+            }
+            if (transform.position.z % 2 == 1)
+            {
+                transform.position = new Vector3(transform.position.x, transform.position.y, Mathf.RoundToInt(Mathf.Ceil((float)transform.position.z / 2) * 2));
+            }
+            if (transform.position.z % 2 == -1)
+            {
+                transform.position = new Vector3(transform.position.x, transform.position.y, Mathf.RoundToInt(Mathf.Floor((float)transform.position.z / 2) * 2));
+            }
         }
     }
 }
