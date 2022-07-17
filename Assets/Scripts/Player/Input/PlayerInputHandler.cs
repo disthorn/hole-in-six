@@ -7,6 +7,11 @@ namespace Poxynam.Player.Input
     {
         private PlayerInput _input;
 
+        private Vector2 _moveInput;
+
+        public int InputX { get; private set; }
+        public int InputY { get; private set; }
+
         public bool RightInput { get; private set; }
         public bool LeftInput { get; private set; }
         public bool UpInput { get; private set; }
@@ -20,36 +25,12 @@ namespace Poxynam.Player.Input
             }
         }
 
-        public void OnRightInput(InputAction.CallbackContext context)
+        public void OnInput(InputAction.CallbackContext context)
         {
-            if (context.started)
-            {
-                RightInput = true;
-            }
-        }
+            _moveInput = context.ReadValue<Vector2>();
 
-        public void OnLeftInput(InputAction.CallbackContext context)
-        {
-            if (context.started)
-            {
-                LeftInput = true;
-            }
-        }
-
-        public void OnUpInput(InputAction.CallbackContext context)
-        {
-            if (context.started)
-            {
-                UpInput = true;
-            }
-        }
-
-        public void OnDownInput(InputAction.CallbackContext context)
-        {
-            if (context.started)
-            {
-                DownInput = true;
-            }
+            InputX = Mathf.RoundToInt(_moveInput.x);
+            InputY = Mathf.RoundToInt(_moveInput.y);
         }
 
         public void ResetInputs()

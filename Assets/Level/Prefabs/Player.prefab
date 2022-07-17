@@ -110,6 +110,8 @@ MonoBehaviour:
   _collisionMask:
     serializedVersion: 2
     m_Bits: 128
+  finishedLevel: 0
+  moved: 0
   _currentSide: 1
 --- !u!114 &82349932593382198
 MonoBehaviour:
@@ -152,7 +154,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 82349932593382198}
         m_TargetAssemblyTypeName: Poxynam.Player.Input.PlayerInputHandler, Assembly-CSharp
-        m_MethodName: OnUpInput
+        m_MethodName: OnInput
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -162,56 +164,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-    m_ActionId: 543f12fc-123a-4d44-8077-a3d7dc68a75b
-    m_ActionName: Player/New action
-  - m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 82349932593382198}
-        m_TargetAssemblyTypeName: Poxynam.Player.Input.PlayerInputHandler, Assembly-CSharp
-        m_MethodName: OnDownInput
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-    m_ActionId: f77788bd-4799-49df-be47-9ed2ceff6a1b
-    m_ActionName: Player/New action
-  - m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 82349932593382198}
-        m_TargetAssemblyTypeName: Poxynam.Player.Input.PlayerInputHandler, Assembly-CSharp
-        m_MethodName: OnLeftInput
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-    m_ActionId: 1df4d5c6-0139-4033-98b5-6236a0a0207a
-    m_ActionName: Player/New action
-  - m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 82349932593382198}
-        m_TargetAssemblyTypeName: Poxynam.Player.Input.PlayerInputHandler, Assembly-CSharp
-        m_MethodName: OnRightInput
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-    m_ActionId: 64947f9b-08c6-4b84-907e-0953cc964e24
-    m_ActionName: Player/New action
+    m_ActionId: cb928d01-9199-4ec6-b358-8c62f6c10212
+    m_ActionName: Player/Movement[/Keyboard/w,/Keyboard/s,/Keyboard/a,/Keyboard/d,/Keyboard/upArrow,/Keyboard/downArrow,/Keyboard/leftArrow,/Keyboard/rightArrow]
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
@@ -529,28 +483,3 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: e8ab62e7f9c3b124ab974e72a713c918, type: 3}
   m_PrefabInstance: {fileID: 82349932393768039}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1001480279809235254 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: e8ab62e7f9c3b124ab974e72a713c918, type: 3}
-  m_PrefabInstance: {fileID: 82349932393768039}
-  m_PrefabAsset: {fileID: 0}
---- !u!95 &1951066374
-Animator:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1001480279809235254}
-  m_Enabled: 0
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: eeb1ad6a968c75a43a707c201e1567e7, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0

@@ -22,6 +22,10 @@ namespace Poxynam.Player
 
         public bool finishedLevel;
 
+        private bool _canMove = true;
+
+        private Quaternion _rot;
+
         public bool moved;
 
         [SerializeField]
@@ -47,6 +51,8 @@ namespace Poxynam.Player
             {
                 _model = GameObject.FindGameObjectWithTag("Model");
             }
+
+            _rot = _model.transform.rotation;
         }
 
         private void Update()
@@ -60,6 +66,8 @@ namespace Poxynam.Player
         private void FixedUpdate()
         {
             Movement();
+
+            _model.transform.rotation = Quaternion.Slerp(_model.transform.rotation, _rot, 0.5f);
         }
 
         private void Movement()
@@ -70,48 +78,74 @@ namespace Poxynam.Player
             {
                 _rb.velocity = new Vector3(_rb.velocity.x, 0, _rb.velocity.z);
 
-                if (_input.RightInput)
+                if (_canMove)
                 {
-                    _rb.velocity = new Vector3(100, 0, 0);
-                    _model.transform.Rotate(new Vector3(0, 0, -90), Space.World);
-                    _input.ResetInputs();
-                    Invoke("ResetVelocity", 0.01f);
-                    Invoke("RoundPosition", 0.05f);
-                    moved = true;
-                }
-                else if (_input.LeftInput)
-                {
-                    _rb.velocity = new Vector3(-100, 0, 0);
-                    _model.transform.Rotate(new Vector3(0, 0, 90), Space.World);
-                    _input.ResetInputs();
-                    Invoke("ResetVelocity", 0.01f);
-                    Invoke("RoundPosition", 0.05f);
-                    moved = true;
-                }
-                else if (_input.DownInput)
-                {
-                    _rb.velocity = new Vector3(0, 0, -100);
-                    _model.transform.Rotate(new Vector3(-90, 0, 0), Space.World);
-                    _input.ResetInputs();
-                    Invoke("ResetVelocity", 0.01f);
-                    Invoke("RoundPosition", 0.05f);
-                    moved = true;
-                }
-                else if (_input.UpInput)
-                {
-                    _rb.velocity = new Vector3(0, 0, 100);
-                    _model.transform.Rotate(new Vector3(90, 0, 0), Space.World);
-                    _input.ResetInputs();
-                    Invoke("ResetVelocity", 0.01f);
-                    Invoke("RoundPosition", 0.05f);
-                    moved = true;
+                    if (_input.InputX == 1)
+                    {
+                        MoveRight();
+                    }
+                    else if (_input.InputX == -1)
+                    {
+                        MoveLeft();
+                    }
+                    else if (_input.InputY == -1)
+                    {
+                        MoveBackward();
+                    }
+                    else if (_input.InputY == 1)
+                    {
+                        MoveForward();
+                    }
                 }
             }
             else
             {
                 _rb.velocity = new Vector3(0, -30, 0);
             }
+        }
 
+        private void MoveForward()
+        {
+            _canMove = false;
+            Invoke("MoveCooldown", 0.3f);
+            _rb.velocity = new Vector3(0, 0, 100);
+            Invoke("ResetVelocity", 0.01f);
+            Invoke("RoundPosition", 0.05f);
+            moved = true;
+            _rot = Quaternion.AngleAxis(90, transform.right) * _model.transform.rotation;
+        }
+
+        private void MoveBackward()
+        {
+            _canMove = false;
+            Invoke("MoveCooldown", 0.3f);
+            _rb.velocity = new Vector3(0, 0, -100);
+            Invoke("ResetVelocity", 0.01f);
+            Invoke("RoundPosition", 0.05f);
+            moved = true;
+            _rot = Quaternion.AngleAxis(90, -transform.right) * _model.transform.rotation;
+        }
+
+        private void MoveLeft()
+        {
+            _canMove = false;
+            Invoke("MoveCooldown", 0.3f);
+            _rb.velocity = new Vector3(-100, 0, 0);
+            Invoke("ResetVelocity", 0.01f);
+            Invoke("RoundPosition", 0.05f);
+            moved = true;
+            _rot = Quaternion.AngleAxis(90, transform.forward) * _model.transform.rotation;
+        }
+
+        private void MoveRight()
+        {
+            _canMove = false;
+            Invoke("MoveCooldown", 0.3f);
+            _rb.velocity = new Vector3(100, 0, 0);
+            Invoke("ResetVelocity", 0.01f);
+            Invoke("RoundPosition", 0.05f);
+            moved = true;
+            _rot = Quaternion.AngleAxis(90, -transform.forward) * _model.transform.rotation;
         }
 
         private void TrackCurrentSide()
@@ -183,6 +217,11 @@ namespace Poxynam.Player
         {
             _rb.velocity = Vector3.zero;
             moved = false;
+        }
+
+        private void MoveCooldown()
+        {
+            _canMove = true;
         }
 
         private void RoundPosition()

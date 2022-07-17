@@ -15,7 +15,13 @@ namespace Poxynam
 
         private Vector3 _nextPos;
 
-        private float _speed = 5;
+        [SerializeField]
+        private float _speed = 1;
+
+        [SerializeField]
+        private AnimationCurve _curve;
+
+        private float _current, _target;
 
         private void Awake()
         {
@@ -23,6 +29,13 @@ namespace Poxynam
             _point2 = _points[1].position;
 
             _nextPos = _point1;
+
+            transform.position = _point1;
+        }
+
+        private void Update()
+        {
+            _current = Mathf.MoveTowards(_current, _target, _speed * Time.deltaTime);
         }
 
         private void FixedUpdate()
@@ -36,7 +49,14 @@ namespace Poxynam
                 _nextPos = _point1;
             }
 
-            transform.position = Vector3.MoveTowards(transform.position, _nextPos, _speed * Time.fixedDeltaTime);
+            transform.position = Vector3.Lerp(_point1, _point2, _curve.Evaluate(_current));
+            if ((transform.position == _point1) || (transform.position == _point2))
+                Invoke("Move", 0);
+        }
+
+        private void Move()
+        {
+            _target = _target == 0 ? 1 : 0;
         }
     }
 }
