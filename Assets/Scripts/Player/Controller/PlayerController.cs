@@ -18,6 +18,8 @@ namespace Poxynam.Player
         [SerializeField]
         private LayerMask _collisionMask;
 
+        private AudioSource _source;
+
         private GameObject _model;
 
         public bool finishedLevel;
@@ -27,6 +29,9 @@ namespace Poxynam.Player
         private Quaternion _rot;
 
         public bool moved;
+
+        [SerializeField]
+        private AudioClip[] _sounds;
 
         [SerializeField]
         private int _currentSide = 1;
@@ -52,7 +57,22 @@ namespace Poxynam.Player
                 _model = GameObject.FindGameObjectWithTag("Model");
             }
 
+            if (_source == null)
+            {
+                _source = GetComponent<AudioSource>();
+            }
+
             _rot = _model.transform.rotation;
+        }
+
+        private void Start()
+        {
+            Invoke("PlayStompSound", 1f);
+        }
+
+        private void PlayStompSound()
+        {
+            _source.PlayOneShot(_sounds[1]);
         }
 
         private void Update()
@@ -67,7 +87,7 @@ namespace Poxynam.Player
         {
             Movement();
 
-            _model.transform.rotation = Quaternion.Slerp(_model.transform.rotation, _rot, 0.5f);
+            _model.transform.rotation = Quaternion.Slerp(_model.transform.rotation, _rot, 1f);
         }
 
         private void Movement()
@@ -83,18 +103,22 @@ namespace Poxynam.Player
                     if (_input.InputX == 1)
                     {
                         MoveRight();
+                        Invoke("StepSound", 0.05f);
                     }
                     else if (_input.InputX == -1)
                     {
                         MoveLeft();
+                        Invoke("StepSound", 0.05f);
                     }
                     else if (_input.InputY == -1)
                     {
                         MoveBackward();
+                        Invoke("StepSound", 0.05f);
                     }
                     else if (_input.InputY == 1)
                     {
                         MoveForward();
+                        Invoke("StepSound", 0.05f);
                     }
                 }
             }
@@ -102,6 +126,11 @@ namespace Poxynam.Player
             {
                 _rb.velocity = new Vector3(0, -30, 0);
             }
+        }
+
+        private void StepSound()
+        {
+            _source.PlayOneShot(_sounds[0]);
         }
 
         private void MoveForward()

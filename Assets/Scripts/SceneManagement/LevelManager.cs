@@ -7,6 +7,7 @@ namespace Poxynam
     public class LevelManager : MonoBehaviour
     {
         private static LevelManager _instance;
+        private Music _music;
 
         private void Awake()
         {
@@ -18,6 +19,8 @@ namespace Poxynam
                 DontDestroyOnLoad(gameObject);
             }
 
+            _music = GameObject.FindGameObjectWithTag("MusicManager").GetComponent<Music>();
+
             SceneManager.sceneLoaded += OnSceneLoad;
         }
 
@@ -28,7 +31,7 @@ namespace Poxynam
 
         public void OnSceneLoad(Scene scene, LoadSceneMode mode)
         {
-
+            _music.CheckForSceneId();
         }
 
         public static void ResetLevel()
